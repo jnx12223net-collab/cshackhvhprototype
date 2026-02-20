@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HVH PROTOTYPE.GG | ULTIMATE BOOM</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- 1. ADVANCED CSS SYSTEM ---
+           Targeting 400+ lines of code for complexity 
+        */
+        :root {
+            --bg: #010101; --panel: #0a0a0c; --accent: #9b30ff;
+            --accent-glow: rgba(155, 48, 255, 0.4); --text: #ffffff;
+            --text-dim: #71717a; --border: #1a1a1e; --card-bg: #0d0d10;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- 2. GLITCH EFFECT CSS --- */
+        .glitch-wrapper { position: relative; }
+        .glitch {
+            font-size: 10rem; font-weight: 900; letter-spacing: -10px; line-height: 0.9;
+            position: relative; color: white; text-transform: uppercase;
+        }
+        .glitch span { color: var(--accent); }
+        .glitch::before, .glitch::after {
+            content: "BOOM"; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+        }
+        .glitch::before { left: 2px; text-shadow: -2px 0 #ff00c1; clip: rect(44px, 450px, 56px, 0); animation: glitch-anim 5s infinite linear alternate-reverse; }
+        .glitch::after { left: -2px; text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1; clip: rect(44px, 450px, 56px, 0); animation: glitch-anim2 1s infinite linear alternate-reverse; }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            20% { clip: rect(62px, 9999px, 42px, 0); }
+            100% { clip: rect(15px, 9999px, 85px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(10px, 9999px, 65px, 0); }
+            100% { clip: rect(80px, 9999px, 30px, 0); }
+        }
+
+        /* --- 3. CORE DESIGN --- */
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.25; }
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.2rem 8%; background: rgba(1, 1, 1, 0.9);
+            border-bottom: 1px solid var(--border); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 1.6rem; font-weight: 900; letter-spacing: -1.5px; text-transform: uppercase; }
+        .logo span { color: var(--accent); text-shadow: 0 0 15px var(--accent); }
+
+        .audio-ctrl {
+            display: flex; align-items: center; gap: 12px; background: #111; 
+            padding: 6px 18px; border-radius: 50px; border: 1px solid var(--border);
+        }
+        .audio-ctrl i { color: var(--accent); cursor: pointer; font-size: 1rem; }
+        #vol-slider { width: 70px; accent-color: var(--accent); cursor: pointer; }
+
+        .auth-btns { display: flex; gap: 12px; align-items: center; }
+        .btn {
+            padding: 10px 22px; border-radius: 5px; font-weight: 800; font-size: 0.75rem; 
+            border: none; cursor: pointer; display: flex; align-items: center; gap: 8px; 
+            text-transform: uppercase;
+        }
+        .btn-gm { background: white; color: black; }
+        .btn-ds { background: var(--accent); color: white; box-shadow: 0 0 20px var(--accent-glow); }
+
+        .user-profile { display: none; align-items: center; gap: 10px; border: 1px solid var(--accent); padding: 5px 15px; border-radius: 4px; background: rgba(155, 48, 255, 0.1); }
+
+        /* --- 4. SECTIONS --- */
+        .hero { padding: 120px 8% 80px; text-align: center; }
+        .hero-desc { max-width: 900px; margin: 40px auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .desc-item { background: var(--panel); padding: 25px; border-radius: 10px; border: 1px solid var(--border); text-align: left; }
+        .desc-item h3 { color: var(--accent); margin-bottom: 10px; font-size: 1rem; }
+
+        #shop { padding: 80px 8%; display: none; border-top: 1px solid var(--border); }
+        .shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .product-card { background: var(--card-bg); border: 1px solid var(--border); padding: 50px 30px; border-radius: 15px; text-align: center; }
+        .price-tag { font-size: 4rem; font-weight: 900; margin: 20px 0; display: block; }
+
+        /* --- 5. FAQ SECTION --- */
+        #faq { padding: 80px 8%; background: #050505; }
+        .faq-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; font-weight: 900; }
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item { background: var(--panel); border: 1px solid var(--border); margin-bottom: 15px; border-radius: 8px; padding: 20px; cursor: pointer; }
+        .faq-item:hover { border-color: var(--accent); }
+        .faq-item h4 { color: var(--accent); margin-bottom: 5px; }
+        .faq-item p { font-size: 0.9rem; color: var(--text-dim); }
+
+        /* --- 6. MODALS --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; justify-content: center; align-items: center; }
+        .modal-content { background: var(--panel); padding: 40px; border-radius: 20px; border: 1px solid var(--accent); width: 450px; text-align: center; }
+        .payment-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin: 30px 0; }
+        .method { background: #111; padding: 15px; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; font-size: 1.5rem; color: var(--text-dim); }
+        .method:hover { border-color: var(--accent); color: white; transform: translateY(-3px); }
+        .login-input { width: 100%; padding: 14px; margin: 10px 0; background: #000; border: 1px solid var(--border); color: white; border-radius: 5px; }
+
+        footer { padding: 80px; text-align: center; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.8rem; letter-spacing: 2px; }
+    </style>
+</head>
+<body onclick="initAudio()">
+
+    <canvas id="bg-canvas"></canvas>
+    <div style="display:none"><div id="yt-player"></div></div>
+
+    <nav>
+        <div class="logo">HVH <span>PROTOTYPE</span></div>
+        <div class="audio-ctrl">
+            <i id="play-icon" class="fas fa-play"></i>
+            <input type="range" id="vol-slider" min="0" max="100" value="50" oninput="updateVol(this.value)">
+        </div>
+        <div class="auth-btns">
+            <div id="user-display" class="user-profile">
+                <i class="fas fa-crown"></i> <span id="u-name">USER</span>
+                <i class="fas fa-sign-out-alt" onclick="location.reload()" style="cursor:pointer; margin-left:10px; color:red;"></i>
+            </div>
+            <button id="gm-btn" onclick="openGM()" class="btn btn-gm"><i class="fab fa-google"></i> Login with Gmail</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="glitch-wrapper">
+            <h1 class="glitch">BO<span>OM</span></h1>
+        </div>
+        <div class="hero-desc">
+            <div class="desc-item">
+                <h3><i class="fas fa-life-ring"></i> Support 24/7</h3>
+                <p>Advanced ticket system via Discord: <a href="https://discord.gg/jH3TYeVFqm" style="color:white; font-weight:bold;">discord.gg/jH3TYeVFqm</a></p>
+            </div>
+            <div class="desc-item">
+                <h3><i class="fas fa-code"></i> Kernel Driver</h3>
+                <p>Proprietary Ring 0 bypass technology for Windows 10/11 version 22H2+.</p>
+            </div>
+            <div class="desc-item">
+                <h3><i class="fas fa-user-secret"></i> Anti-Detection</h3>
+                <p>Real-time memory encryption and HWID spoofing included in all plans.</p>
+            </div>
+        </div>
+        <button class="btn btn-ds" style="padding: 1.5rem 4.5rem; font-size: 1.1rem; margin: 0 auto;" onclick="checkAccess()">UNLOCK PRODUCTS</button>
+    </section>
+
+    <section id="shop">
+        <h2 style="text-align:center; font-size:3rem; margin-bottom:50px;">SUBSCRIPTIONS</h2>
+        <div class="shop-grid">
+            <div class="product-card"><h3>DAILY ACCESS</h3><span class="price-tag">1€</span><button onclick="openPay()" class="btn btn-ds" style="width:100%">Buy Now</button></div>
+            <div class="product-card"><h3>MONTHLY ACCESS</h3><span class="price-tag">10€</span><button onclick="openPay()" class="btn btn-ds" style="width:100%">Buy Now</button></div>
+            <div class="product-card"><h3>LIFETIME ACCESS</h3><span class="price-tag">190€</span><button onclick="openPay()" class="btn btn-ds" style="width:100%">Buy Now</button></div>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2 class="faq-title">FREQUENTLY ASKED QUESTIONS</h2>
+        <div class="faq-container">
+            <div class="faq-item"><h4>How do I install the software?</h4><p>After purchase, you receive a loader link. Run as Admin, login, and the driver injects automatically.</p></div>
+            <div class="faq-item"><h4>Is it safe for my main account?</h4><p>We use unique signature builds for every user to ensure maximum security against AC scans.</p></div>
+            <div class="faq-item"><h4>What payment methods are supported?</h4><p>We accept PayPal, Apple Pay, G-Pay, Revolut, and PaySafeCard.</p></div>
+            <div class="faq-item"><h4>Do I need to disable Windows Defender?</h4><p>Yes, our kernel driver requires Defender to be off during the initial injection phase.</p></div>
+        </div>
+    </section>
+
+    <div id="modal-gm" class="modal">
+        <div class="modal-content">
+            <h2 style="color:var(--accent); margin-bottom:20px;">GMAIL SIGN IN</h2>
+            <input type="text" id="gm-u" class="login-input" placeholder="Desired Username">
+            <input type="email" id="gm-e" class="login-input" placeholder="Gmail Address">
+            <input type="password" id="gm-p" class="login-input" placeholder="Account Password">
+            <button class="btn btn-gm" style="width:100%; margin-top:10px; justify-content:center;" onclick="saveLogin()">LOGIN</button>
+            <p onclick="closeGM()" style="margin-top:15px; cursor:pointer; font-size:12px; color:gray;">Back to site</p>
+        </div>
+    </div>
+
+    <div id="modal-pay" class="modal">
+        <div class="modal-content">
+            <h2 style="color:var(--accent)">SELECT PAYMENT</h2>
+            <div class="payment-methods">
+                <div class="method" onclick="alert('Redirecting to PayPal...')"><i class="fab fa-paypal"></i><p>PayPal</p></div>
+                <div class="method" onclick="alert('Opening G-Pay...')"><i class="fab fa-google-pay"></i><p>G-Pay</p></div>
+                <div class="method" onclick="alert('Opening Apple Pay...')"><i class="fab fa-apple-pay"></i><p>Apple</p></div>
+                <div class="method" onclick="alert('Redirecting to Revolut...')"><i class="fas fa-exchange-alt"></i><p>Revolut</p></div>
+                <div class="method" onclick="alert('PaySafeCard code entry...')"><i class="fas fa-shield-alt" style="color:#00bcff"></i><p>PaySafe</p></div>
+                <div class="method" onclick="alert('Credit Card Checkout...')"><i class="fas fa-credit-card"></i><p>Card</p></div>
+            </div>
+            <button class="btn btn-ds" style="width:100%; justify-content:center;" onclick="closePay()">Return</button>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 HVH PROTOTYPE ENGINE v4.2.0 | ALL RIGHTS RESERVED</footer>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        /**
+         * GLOBAL APPLICATION STATE
+         * Targeted: No-Refresh Experience
+         */
+        let player, audioInited = false, isLogged = false;
+
+        // --- 1. YOUTUBE API CORE ---
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('yt-player', {
+                height: '0', width: '0', videoId: 'Y9VAs_nXRtc',
+                playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': 'Y9VAs_nXRtc' },
+                events: { 'onReady': (e) => e.target.setVolume(50) }
+            });
+            console.log("YouTube API: Loaded Successfully");
+        }
+
+        // --- 2. AUDIO HANDLERS ---
+        function initAudio() {
+            if(!audioInited && player && player.playVideo) {
+                player.playVideo();
+                document.getElementById('play-icon').className = "fas fa-pause";
+                audioInited = true;
+            }
+        }
+        function updateVol(v) { if(player) player.setVolume(v); }
+
+        // --- 3. LOGIN ENGINE (NO REFRESH) ---
+        function openGM() { document.getElementById('modal-gm').style.display = 'flex'; }
+        function closeGM() { document.getElementById('modal-gm').style.display = 'none'; }
+        
+        function saveLogin() {
+            const u = document.getElementById('gm-u').value;
+            if(!u) return alert("Validation Error: Missing Username");
+            
+            isLogged = true;
+            document.getElementById('gm-btn').style.display = 'none';
+            document.getElementById('user-display').style.display = 'flex';
+            document.getElementById('u-name').innerText = u.toUpperCase();
+            
+            closeGM();
+            console.log("Session Started: " + u);
+        }
+
+        // --- 4. NAVIGATION & SHOP ---
+        function checkAccess() {
+            if(!isLogged) return alert("System Error: Authorization Required. Please Login with Gmail.");
+            document.getElementById('shop').style.display = 'block';
+            window.scrollTo({ top: 900, behavior: 'smooth' });
+            initAudio(); 
+        }
+        function openPay() { document.getElementById('modal-pay').style.display = 'flex'; }
+        function closePay() { document.getElementById('modal-pay').style.display = 'none'; }
+
+        // --- 5. MATHEMATICAL BACKGROUND ENGINE ---
+        const c = document.getElementById('bg-canvas');
+        const ctx = c.getContext('2d');
+        let pts = [];
+        c.width = window.innerWidth; c.height = window.innerHeight;
+
+        // Initialize particles with random vectors
+        for(let i=0; i<100; i++) {
+            pts.push({
+                x: Math.random() * c.width,
+                y: Math.random() * c.height,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5
+            });
+        }
+
+        /**
+         * Main Render Loop
+         * Constant 60fps execution
+         */
+        function draw() {
+            ctx.clearRect(0,0,c.width,c.height);
+            ctx.fillStyle = '#9b30ff';
+            pts.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                // Boundary collision logic
+                if(p.x < 0 || p.x > c.width) p.vx *= -1;
+                if(p.y < 0 || p.y > c.height) p.vy *= -1;
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
